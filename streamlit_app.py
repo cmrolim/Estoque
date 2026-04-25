@@ -12,10 +12,22 @@ st.title("📦 Controle de Estoque na Nuvem")
 conn = st.connection("gsheets", type=GSheetsConnection)
 
 # Carregar dados existentes
+# Substitua a parte de carregar dados por esta:
 try:
-    df_estoque = conn.read(ttl="0s") # ttl=0 força a atualização em tempo real
-except:
+    df_estoque = conn.read()
+    # Remove linhas totalmente vazias que o Sheets às vezes cria
+    df_estoque = df_estoque.dropna(how='all') 
+except Exception:
     df_estoque = pd.DataFrame(columns=['Código', 'Produto', 'Preço', 'Quantidade', 'Validade'])
+
+
+
+
+
+#try:
+#    df_estoque = conn.read(ttl="0s") # ttl=0 força a atualização em tempo real
+#except:
+#    df_estoque = pd.DataFrame(columns=['Código', 'Produto', 'Preço', 'Quantidade', 'Validade'])
 
 menu = st.sidebar.selectbox("Menu", ["Ver Estoque", "Adicionar Produto"])
 
